@@ -98,6 +98,7 @@ PROJECT = OmegaConf.load('conf/project.yml')
 db_manager = DatabaseManager('sqlite:///db/auth.db', echo=False)
 db_manager.create_tables()
 db_manager.initialize_data()
+logger.info('Auth database initialized successfully.')
 
 # 2. 创建服务实例
 session = db_manager.get_session()
@@ -107,7 +108,7 @@ auth_context = AuthContext(user_service, permission_manager)
 
 # Auth middle ware
 session_manager = UserSessionManager()
-
+logger.info('Auth system initialized successfully.')
 
 # %% ---- 2026-06-18 ------------------------
 # Function and class
